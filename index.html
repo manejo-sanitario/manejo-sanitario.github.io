@@ -65,7 +65,6 @@
   --sombra-texto: rgba(0,0,0,0.8);
   --foto-fundo: #262622;
   --grade: rgba(22,22,22,0.055);
-  --varredura: rgba(255,255,255,0.04);
   --hud-fundo: rgba(10,10,10,0.84);
   --hud-fio: rgba(255,255,255,0.16);
   --hud-texto: #EDEDE6;
@@ -174,7 +173,6 @@
     --sombra-texto: rgba(0,0,0,0.8);
     --foto-fundo: #262622;
     --grade: rgba(236,236,231,0.05);
-    --varredura: rgba(255,255,255,0.04);
     --hud-fundo: rgba(10,10,10,0.84);
     --hud-fio: rgba(255,255,255,0.16);
     --hud-texto: #EDEDE6;
@@ -224,7 +222,6 @@
   --sombra-texto: rgba(0,0,0,0.8);
   --foto-fundo: #262622;
   --grade: rgba(236,236,231,0.05);
-  --varredura: rgba(255,255,255,0.04);
   --hud-fundo: rgba(10,10,10,0.84);
   --hud-fio: rgba(255,255,255,0.16);
   --hud-texto: #EDEDE6;
@@ -450,7 +447,7 @@ html body .faixa-cta p { margin-inline: auto; max-width: 36em; }
   .faixa-cta .acoes { grid-column: 2; grid-row: 2; margin-top: var(--esp-6); align-self: start; }
 }
 /* rodapé (15/12/2026, Diretor-Geral: "melhore o rodapé no computador, iPad e iPhone, a disposição e a apresentação dos dados"): a marca,
-   os atalhos em dois grupos com título (Acesso, Nesta página) e, embaixo de um fio, as instituições e a LGPD */
+   os atalhos da página e, embaixo de um fio, as instituições e a LGPD (01/01/2027: sem repetir os botões e o e-mail da faixa final) */
 footer { padding: var(--esp-10) 0; background: var(--rod-bg); color: var(--rod-2); font-size: var(--d-t-base); }
 footer .wrap { display: grid; gap: var(--esp-8); }
 footer :focus-visible { outline-color: var(--brinco); }
@@ -458,9 +455,7 @@ footer :focus-visible { outline-color: var(--brinco); }
 .f-marca { display: flex; align-items: center; gap: var(--esp-3); }
 .f-marca img { width: 39px; height: 44px; flex: none; }
 .f-marca b { display: block; color: var(--rod-ink); font-size: var(--d-t-xl); margin-bottom: var(--esp-1); }
-.f-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-6); }
-.f-tit { margin: 0 0 var(--esp-3); color: var(--brinco); font-size: var(--d-t-sm); font-weight: 600; }
-.f-links { display: grid; gap: var(--esp-2-5); margin: 0; padding: 0; list-style: none; }
+.f-links { display: flex; flex-wrap: wrap; gap: var(--esp-2-5) var(--esp-7); margin: 0; padding: 0; list-style: none; }
 .f-links a { color: var(--rod-ink); text-decoration: underline; text-underline-offset: 3px; }
 @media (hover: hover) { .f-links a:hover { text-decoration-thickness: 2px; } }
 footer .fd { display: grid; gap: var(--esp-1-5); padding-top: var(--esp-5); border-top: var(--borda) solid var(--fio-escuro); font-size: var(--d-t-sm); line-height: 1.5; }
@@ -469,8 +464,7 @@ footer .fd span:first-child { color: var(--rod-ink); }
 @media (min-width: 40em) {
   footer { padding: var(--esp-8) 0; }
   footer .wrap { gap: var(--esp-5); }
-  .f-topo { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--esp-5) var(--esp-10); }
-  .f-cols { grid-template-columns: auto auto; gap: var(--esp-10); }
+  .f-topo { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--esp-5) var(--esp-10); }
   .f-links a { white-space: nowrap; }
   footer .fd { grid-template-columns: auto minmax(0, 1fr); justify-content: space-between; align-items: baseline; gap: var(--esp-2) var(--esp-8); padding-top: var(--esp-4); }
   footer .fd span:last-child { text-align: right; text-wrap: balance; }
@@ -478,7 +472,6 @@ footer .fd span:first-child { color: var(--rod-ink); }
 @media (min-width: 64em) {
   footer { padding: var(--esp-12) 0; }
   footer .wrap { gap: var(--esp-8); }
-  .f-cols { gap: var(--esp-16); }
 }
 
 /* entrada das seções ao rolar: sobe 28 px e aparece, uma vez */
@@ -498,7 +491,6 @@ footer .fd span:first-child { color: var(--rod-ink); }
    papel milimetrado, rótulos em letra de máquina, painel de leitura na abertura, números como régua, fotos em mosaico. Corpo claro. ===== */
 .hero, .numeros, .bloco, .galeria, .faixa-cta { --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 main { background-color: var(--bg); background-image: linear-gradient(var(--grade) var(--borda-fina), transparent var(--borda-fina)), linear-gradient(90deg, var(--grade) var(--borda-fina), transparent var(--borda-fina)); background-size: 40px 40px; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(0deg, var(--varredura) 0 1px, transparent 1px 3px); }
 .hero .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--esp-12); }
 .hero .sobre, .rotulo { font-family: var(--mono); text-transform: uppercase; letter-spacing: .18em; font-size: var(--d-t-xs); }
 .hero h1::after { content: ""; display: inline-block; width: .42em; height: .09em; margin-left: .08em; background: var(--brinco); }
@@ -519,7 +511,7 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
 .hud-barra { height: 4px; margin: 0 var(--esp-4) var(--esp-3-5); background: var(--hud-fio); }
 .hud-barra i { display: block; width: 89%; height: 100%; background: var(--vivo); }
 .hud .hud-r { margin: 0; padding: var(--esp-2) var(--esp-4); border-top: var(--borda-fina) solid var(--hud-fio); text-transform: uppercase; letter-spacing: .1em; font-size: var(--d-t-2xs); color: var(--hud-rodape); }
-@media (max-width: 60em) { .hud { display: none; } .leg-cod { display: none; } }
+@media (max-width: 60em) { .hud { display: none; } }
 /* sem o painel de leitura ao lado (tablet em pé), os dois botões da abertura ficam no meio da tela (28/12/2026, Diretor-Geral: "centralize") */
 @media (min-width: 38.8125em) and (max-width: 60em) { .hero-txt { flex: 1; max-width: none; } .hero h1 { max-width: 40rem; } html body .hero .acoes { justify-content: center; } }
 .numeros { background: var(--grafite); color: var(--hud-texto); border-bottom: var(--borda-forte) solid var(--brinco); }
@@ -542,7 +534,6 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
 .tela::before, .tela::after { content: ""; position: absolute; top: calc(var(--esp-2-5) * -1); width: 18px; height: 18px; border: var(--borda) solid var(--ink); pointer-events: none; z-index: 1; }
 .tela::before { left: calc(var(--esp-2-5) * -1); border-right: 0; border-bottom: 0; }
 .tela::after { right: calc(var(--esp-2-5) * -1); border-left: 0; border-bottom: 0; }
-.faixa-cta { background-image: repeating-linear-gradient(135deg, var(--grafite) 0 14px, transparent 14px 28px); background-size: 100% 10px; background-repeat: no-repeat; }
 .mosaico { list-style: none; margin: var(--esp-10) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: var(--esp-3); grid-template-areas: "a a b c" "a a d d" "e f g g"; }
 .mosaico .m-a { grid-area: a; } .mosaico .m-b { grid-area: b; } .mosaico .m-c { grid-area: c; } .mosaico .m-d { grid-area: d; }
 .mosaico .m-e { grid-area: e; } .mosaico .m-f { grid-area: f; } .mosaico .m-g { grid-area: g; }
@@ -565,9 +556,8 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
 }
 
 html body .faixa-cta .contato { margin-top: var(--esp-3); }
-.contato a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brinco); font-size: var(--d-t-sub); font-weight: 600; text-underline-offset: 5px; }
-html body .faixa-cta .cta-nota { font-size: var(--d-t-sm); color: var(--rod-2); margin-top: var(--esp-3); }
-.fd a { color: inherit; }
+.contato a { display: inline-flex; align-items: center; min-height: 44px; color: var(--grafite); font-size: var(--d-t-sub); font-weight: 600; text-underline-offset: 5px; }
+html body .faixa-cta .cta-nota { font-size: var(--d-t-sm); color: var(--grafite); margin-top: var(--esp-3); }
 
 /* o projeto em primeiro plano (01/01/2027, Diretor-Geral): metas do plano, por que importa, o que faz e o diferencial, antes do sistema */
 .numeros.quatro ul { grid-template-columns: repeat(4, 1fr); }
@@ -609,9 +599,6 @@ html body .faixa-cta .cta-nota { font-size: var(--d-t-sm); color: var(--rod-2); 
 .difer dl > div { border-top: var(--borda-forte) solid var(--grafite); padding-top: var(--esp-4); }
 .difer dt { font-size: var(--d-t-sub); font-weight: 700; line-height: 1.2; }
 .difer dd { margin: var(--esp-2) 0 0; font-size: var(--d-t-lg); line-height: 1.5; }
-html body .faixa-cta { background: var(--grafite); color: var(--branco); border-bottom: var(--borda) solid var(--fio-escuro); }
-html body .faixa-cta .btn { background: var(--brinco); border-color: var(--brinco); color: var(--grafite); }
-html body .faixa-cta .btn.vazado { background: transparent; border-color: var(--branco); color: var(--branco); }
 @media (max-width: 60em) { .numeros.quatro ul { grid-template-columns: 1fr 1fr; } .numeros.quatro li:nth-child(3) { padding-left: 0; border-left: 0; } }
 @media (max-width: 45em) {
   .numeros.quatro ul { grid-template-columns: 1fr; } .numeros.quatro li { grid-template-columns: 3.2rem 1fr; }
@@ -662,12 +649,12 @@ html body .faixa-cta .btn.vazado { background: transparent; border-color: var(--
         <dl>
           <div><dt>Onde</dt><dd>Apodi/RN</dd></div>
           <div><dt>Quando</dt><dd>nov/26 a set/27</dd></div>
-          <div><dt>Quem faz</dt><dd>Campus Apodi</dd></div>
+          <div><dt>Quem faz</dt><dd>IFRN Campus Apodi</dd></div>
           <div><dt>Para quem</dt><dd class="am">Agricultura familiar</dd></div>
         </dl>
       </aside>
     </div>
-    <p class="hero-leg" aria-hidden="true"><span class="leg-cod">CAM-01 · 5°37′S 37°48′W · </span>Caprinocultura do campus</p>
+    <p class="hero-leg" aria-hidden="true">Caprinocultura do campus, Apodi/RN</p>
   </section>
 
   <section class="numeros quatro" aria-label="O que o projeto vai entregar">
@@ -803,12 +790,9 @@ html body .faixa-cta .btn.vazado { background: transparent; border-color: var(--
   <div class="wrap">
     <div class="f-topo">
       <div class="f-marca"><img src="sistema/assets/escudo.svg" alt="" width="39" height="44"><div><b>Manejo Sanitário</b>Produção animal no IFRN Campus Apodi</div></div>
-      <nav class="f-cols" aria-label="Atalhos">
-        <div><p class="f-tit" id="f-t1">Acesso</p><ul class="f-links" aria-labelledby="f-t1"><li><a href="https://manejo-sanitario.github.io/sistema/">Entrar no sistema</a></li><li><a href="sistema/simulacao.html">Experimentar sem cadastro</a></li></ul></div>
-        <div><p class="f-tit" id="f-t2">Nesta página</p><ul class="f-links" aria-labelledby="f-t2"><li><a href="#projeto">O projeto</a></li><li><a href="#campo">O sistema</a></li><li><a href="#inicio">Voltar ao início</a></li></ul></div>
-      </nav>
+      <nav aria-label="Nesta página"><ul class="f-links"><li><a href="#projeto">O projeto</a></li><li><a href="#campo">O sistema</a></li><li><a href="#inicio">Voltar ao início</a></li></ul></nav>
     </div>
-    <div class="fd"><span>IFRN Campus Apodi · DIGUAE · FUNCERN · <a href="mailto:diguae.ap@ifrn.edu.br">diguae.ap@ifrn.edu.br</a></span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span></div>
+    <div class="fd"><span>IFRN Campus Apodi · DIGUAE · FUNCERN</span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span></div>
   </div>
 </footer>
 
@@ -961,7 +945,7 @@ html body .faixa-cta .btn.vazado { background: transparent; border-color: var(--
       mx = e.clientX; my = e.clientY; cur.classList.add('on');
       cur.classList.toggle('no-link', !!(e.target.closest && e.target.closest('a, button')));
       var alvo = e.target.closest ? e.target : null, bt = alvo && alvo.closest('a, button'), fundo = bt && getComputedStyle(bt).backgroundColor, liso = !fundo || fundo === 'rgba(0, 0, 0, 0)';
-      cur.classList.toggle('no-amarelo', fundo === amarelo || (liso && !!(alvo && alvo.closest('.difer'))));
+      cur.classList.toggle('no-amarelo', fundo === amarelo || (liso && !!(alvo && alvo.closest('.difer, .faixa-cta'))));
       if (!rodando) { rodando = true; requestAnimationFrame(seguir); }
     }, { passive: true });
     document.addEventListener('pointerleave', function () { cur.classList.remove('on'); });
