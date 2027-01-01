@@ -375,16 +375,18 @@ section.bloco.fundo { background: var(--surface); border-block: var(--borda) sol
 .cartao h3 { font-size: var(--d-t-xl); margin-bottom: var(--esp-2); }
 .cartao p { color: var(--muted); font-size: var(--d-t-md); }
 
-/* efeitos só com mouse (12/12/2026, pedido do Diretor-Geral): cursor acompanhante redondo, como o do Saberes que Cultivam, brilho amarelo que segue o mouse no cartão,
+/* efeitos só com mouse (12/12/2026, pedido do Diretor-Geral): o brinco do animal acompanhando a seta, brilho amarelo que segue o mouse no cartão,
    cartão que inclina pouco e botão que acompanha o mouse; no toque, no teclado, com "reduzir movimento" ou economia de dados, nada disso liga */
-.cursor { position: fixed; left: 0; top: 0; z-index: 200; width: var(--esp-9); height: var(--esp-9); margin: calc(var(--esp-4) * -1 - var(--esp-0-5)) 0 0 calc(var(--esp-4) * -1 - var(--esp-0-5)); border: var(--borda) solid var(--brinco); border-radius: var(--raio-circulo); pointer-events: none; opacity: 0; transition: opacity .2s, width .2s, height .2s, margin .2s, background-color .2s; }
-.cursor.on { opacity: .8; }
-/* sobre o amarelo (cabeçalho no modo claro, botão cheio) o anel amarelo sumia: ali ele fica na cor de contraste (25/12/2026) */
-.cursor.no-cab { border-color: var(--cab-marca); opacity: 1; }
-.cursor.no-cab.no-link { background-color: color-mix(in srgb, var(--cab-marca) 20%, transparent); }
-.cursor.no-amarelo { border-color: var(--grafite); opacity: 1; }
-.cursor.no-amarelo.no-link { background-color: color-mix(in srgb, var(--grafite) 20%, transparent); }
-.cursor.no-link { width: var(--esp-14); height: var(--esp-14); margin: calc(var(--esp-7) * -1) 0 0 calc(var(--esp-7) * -1); background-color: color-mix(in srgb, var(--brinco) 28%, transparent); }
+.cursor { position: fixed; left: 0; top: 0; z-index: 200; width: var(--esp-8); height: var(--esp-9); margin: var(--esp-4) 0 0 var(--esp-3-5); color: var(--brinco); --tinta: var(--grafite); pointer-events: none; opacity: 0; transition: opacity .2s; }
+/* o brinco do animal, símbolo da marca, acompanha a seta (01/01/2027, Diretor-Geral); a seta do computador continua */
+.cursor.on { opacity: 1; }
+.cursor svg { display: block; width: 100%; height: 100%; overflow: visible; transform: rotate(-14deg); transform-origin: 50% 14%; }
+.cursor .c-b { fill: currentColor; stroke: var(--tinta); stroke-width: 2; stroke-linejoin: round; }
+.cursor .c-t { fill: var(--tinta); }
+/* sobre o amarelo ele fica preto; sobre um link, balança uma vez, como na orelha */
+.cursor.no-amarelo { color: var(--grafite); --tinta: var(--brinco); }
+.cursor.no-link svg { animation: balanca .7s ease-out; }
+@keyframes balanca { 0% { transform: rotate(-14deg); } 25% { transform: rotate(16deg); } 50% { transform: rotate(-24deg); } 75% { transform: rotate(-6deg); } 100% { transform: rotate(-14deg); } }
 @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 .enfeite .cartao { background-image: radial-gradient(circle at var(--x, -999px) var(--y, -999px), color-mix(in srgb, var(--brinco) 24%, transparent) 0, transparent 170px); transition: transform .18s ease-out, border-color .18s; }
 .enfeite .cartao:hover { border-top-color: var(--brinco); }
@@ -945,8 +947,10 @@ html body .faixa-cta .btn.vazado { background: transparent; border-color: var(--
       b.addEventListener('blur', function () { b.style.transform = ''; });
     });
     var cur = document.createElement('div'), mx = 0, my = 0, ax = 0, ay = 0, rodando = false;
-    cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true'); document.body.appendChild(cur);
-    var amarelo = getComputedStyle(cur).borderTopColor; /* a cor do anel sem nenhuma marca: o amarelo do brinco */
+    cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true');
+    cur.innerHTML = '<svg viewBox="0 0 39 44"><path class="c-b" d="M14.5 1.5h10l2 9H35a2.5 2.5 0 0 1 2.5 2.5v26a3.5 3.5 0 0 1-3.5 3.5H5a3.5 3.5 0 0 1-3.5-3.5V13A2.5 2.5 0 0 1 4 10.5h8.5z"/><circle class="c-t" cx="19.5" cy="6.2" r="2.1"/><path class="c-t" d="M25.7 26.7h4.6v4h4v4.6h-4v4h-4.6v-4h-4v-4.6h4z"/></svg>';
+    document.body.appendChild(cur);
+    var amarelo = getComputedStyle(cur).color; /* a cor do brinco sem nenhuma marca: o amarelo */
     var seguir = function () {
       ax += (mx - ax) * 0.2; ay += (my - ay) * 0.2;
       cur.style.transform = 'translate(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px)';
@@ -956,9 +960,8 @@ html body .faixa-cta .btn.vazado { background: transparent; border-color: var(--
       if (e.pointerType !== 'mouse') { cur.classList.remove('on'); return; }
       mx = e.clientX; my = e.clientY; cur.classList.add('on');
       cur.classList.toggle('no-link', !!(e.target.closest && e.target.closest('a, button')));
-      var alvo = e.target.closest ? e.target : null, noCab = !!(alvo && alvo.closest('.topo')), bt = alvo && alvo.closest('a, button');
-      cur.classList.toggle('no-cab', noCab);
-      cur.classList.toggle('no-amarelo', !noCab && !!bt && getComputedStyle(bt).backgroundColor === amarelo);
+      var alvo = e.target.closest ? e.target : null, bt = alvo && alvo.closest('a, button'), fundo = bt && getComputedStyle(bt).backgroundColor, liso = !fundo || fundo === 'rgba(0, 0, 0, 0)';
+      cur.classList.toggle('no-amarelo', fundo === amarelo || (liso && !!(alvo && alvo.closest('.difer'))));
       if (!rodando) { rodando = true; requestAnimationFrame(seguir); }
     }, { passive: true });
     document.addEventListener('pointerleave', function () { cur.classList.remove('on'); });
