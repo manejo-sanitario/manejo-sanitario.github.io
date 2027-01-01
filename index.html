@@ -261,11 +261,11 @@ a { color: var(--accent); }
 .menu { display: flex; align-items: center; gap: var(--esp-1); }
 .menu a, .menu button.dd-b { font: inherit; font-size: var(--d-t-base); color: var(--cab-ink); background: none; border: 0; padding: var(--esp-2-5) var(--esp-3); text-decoration: none; cursor: pointer; position: relative; }
 .menu a::after, .menu button.dd-b::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; background: var(--cab-marca); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
-.menu a.btn { background: var(--cab-btn-bg); color: var(--cab-btn-ink); border-color: var(--cab-btn-bg); margin-left: var(--esp-2); white-space: nowrap; }
+.menu a.btn { background: transparent; color: var(--cab-btn-bg); border: var(--borda) solid var(--cab-btn-bg); margin-left: var(--esp-2); white-space: nowrap; }
 .menu a.btn::after { display: none; }
 .menu button.dd-b { white-space: nowrap; }
 .menu a.ativo::after { transform: scaleX(1); }
-@media (hover: hover) { .menu a:hover::after, .menu button.dd-b:hover::after { transform: scaleX(1); } .menu a.btn:hover { background: transparent; color: var(--cab-btn-bg); } }
+@media (hover: hover) { .menu a:hover::after, .menu button.dd-b:hover::after { transform: scaleX(1); } .menu a.btn:hover { background: var(--cab-btn-bg); color: var(--cab-btn-ink); } }
 .menu a.ativo { font-weight: 600; }
 .dd { position: relative; }
 .dd-l { position: absolute; top: calc(100% + 4px); right: 0; min-width: 240px; background: var(--surface); border: var(--borda) solid var(--cor-borda); padding: var(--esp-1-5); opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden; transition: opacity .15s, transform .15s, visibility .15s; }
@@ -512,8 +512,8 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
 .hud-barra i { display: block; width: 89%; height: 100%; background: var(--vivo); }
 .hud .hud-r { margin: 0; padding: var(--esp-2) var(--esp-4); border-top: var(--borda-fina) solid var(--hud-fio); text-transform: uppercase; letter-spacing: .1em; font-size: var(--d-t-2xs); color: var(--hud-rodape); }
 @media (max-width: 60em) { .hud { display: none; } }
-/* sem o painel de leitura ao lado (tablet em pé), os dois botões da abertura ficam no meio da tela (28/12/2026, Diretor-Geral: "centralize") */
-@media (min-width: 38.8125em) and (max-width: 60em) { .hero-txt { flex: 1; max-width: none; } .hero h1 { max-width: 40rem; } html body .hero .acoes { justify-content: center; } }
+/* tablet em pé: os botões da abertura alinhados com o título (01/01/2027; era no meio da tela) */
+@media (min-width: 38.8125em) and (max-width: 60em) { .hero-txt { flex: 1; max-width: none; } .hero h1 { max-width: 40rem; } html body .hero .acoes { justify-content: start; } }
 .numeros { background: var(--grafite); color: var(--hud-texto); border-bottom: var(--borda-forte) solid var(--brinco); }
 .numeros b { font-family: var(--mono); font-weight: 500; color: var(--brinco); }
 .numeros span { color: var(--foto-texto-3); }
@@ -776,8 +776,8 @@ html body .faixa-cta .cta-nota { font-size: var(--d-t-sm); color: var(--grafite)
     <div class="wrap">
       <h2 class="rev">Venha ver de perto.</h2>
       <div class="acoes rev">
-        <a class="btn" href="https://manejo-sanitario.github.io/sistema/">Acessar o sistema</a>
-        <a class="btn vazado" href="sistema/simulacao.html">Experimentar sem cadastro</a>
+        <a class="btn" href="sistema/simulacao.html">Experimentar sem cadastro</a>
+        <a class="btn vazado" href="https://manejo-sanitario.github.io/sistema/">Entrar no sistema</a>
       </div>
       <p class="rev">Cria animais, estuda no campus ou representa uma associação? Fale com a coordenação do projeto.</p>
       <p class="contato rev"><a href="mailto:diguae.ap@ifrn.edu.br">diguae.ap@ifrn.edu.br</a></p>
