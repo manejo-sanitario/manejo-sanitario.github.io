@@ -549,6 +549,7 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
 .mosaico figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--esp-7) var(--esp-3-5) var(--esp-3); background: linear-gradient(0deg, var(--veu-90), var(--veu-0)); font-size: var(--d-t-sm); line-height: 1.35; color: var(--foto-texto-2); }
 .mosaico figcaption b { color: var(--branco); font-weight: 600; }
 .mosaico .m-cod { position: absolute; top: var(--esp-2-5); left: var(--esp-2-5); padding: var(--esp-0-5) var(--esp-1-5); font-family: var(--mono); font-size: var(--d-t-2xs); letter-spacing: .14em; color: var(--grafite); background: var(--brinco); }
+@media (max-width: 22em) { .mosaico .m-cod { display: none; } }
 .mosaico .m-a figure::before, .mosaico .m-a figure::after { content: ""; position: absolute; z-index: 1; right: var(--esp-3); width: 22px; height: 22px; border: var(--borda) solid var(--brinco); }
 .mosaico .m-a figure::before { top: var(--esp-3); border-left: 0; border-bottom: 0; }
 .mosaico .m-a figure::after { bottom: var(--esp-3); border-left: 0; border-top: 0; }
