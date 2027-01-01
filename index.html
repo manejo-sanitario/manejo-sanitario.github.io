@@ -14,12 +14,12 @@
 <link rel="preload" as="font" type="font/woff2" href="sistema/assets/fontes/barlow-latin-700-normal.woff2" crossorigin>
 <link rel="preload" as="image" href="sistema/assets/divulgacao/capa-pasto.webp" imagesrcset="sistema/assets/divulgacao/capa-pasto-m.webp 1000w, sistema/assets/divulgacao/capa-pasto.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <title>Manejo Sanitário · IFRN Campus Apodi</title>
-<meta name="description" content="Manejo sanitário integrado nos setores de produção animal do IFRN Campus Apodi e o sistema que acompanha o trabalho do setor ao relatório.">
+<meta name="description" content="Projeto do IFRN Campus Apodi que cuida da saúde dos rebanhos, forma estudantes e leva o que dá certo a quem cria animais na região.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Manejo Sanitário">
 <meta property="og:title" content="Manejo Sanitário · IFRN Campus Apodi">
-<meta property="og:description" content="Manejo sanitário integrado nos setores de produção animal do IFRN Campus Apodi e o sistema que acompanha o trabalho do setor ao relatório.">
+<meta property="og:description" content="Projeto do IFRN Campus Apodi que cuida da saúde dos rebanhos, forma estudantes e leva o que dá certo a quem cria animais na região.">
 <meta property="og:url" content="https://manejo-sanitario.github.io/">
 <meta property="og:image" content="https://manejo-sanitario.github.io/sistema/assets/divulgacao/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
@@ -133,6 +133,8 @@
   --d-t-cta: clamp(2rem, 5.4vw, 3.5rem);
   --d-t-num: clamp(4.5rem, 7vw, 5.5rem);
   --d-t-hero: clamp(2.5rem, 7vw, 5.25rem);
+  --d-t-hero-linha: clamp(3.5rem, 6.35vw, 5.05rem);
+  --d-t-lead-linha: clamp(1rem, 1.5vw, 1.2rem);
   --largura-pagina: 1180px;
   --largura-foto: 560px;
   --raio-celular: 34px;
@@ -559,6 +561,61 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
   .mosaico figcaption { font-size: var(--d-t-xs); padding: var(--esp-5) var(--esp-2-5) var(--esp-2); }
   .mosaico figcaption b { display: block; }
 }
+
+html body .faixa-cta .contato { margin-top: var(--esp-3); }
+.contato a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brinco); font-size: var(--d-t-sub); font-weight: 600; text-underline-offset: 5px; }
+html body .faixa-cta .cta-nota { font-size: var(--d-t-sm); color: var(--rod-2); margin-top: var(--esp-3); }
+.fd a { color: inherit; }
+
+/* o projeto em primeiro plano (01/01/2027, Diretor-Geral): metas do plano, por que importa, o que faz e o diferencial, antes do sistema */
+.numeros.quatro ul { grid-template-columns: repeat(4, 1fr); }
+.num-nota { padding: 0 0 var(--esp-5); font-size: var(--d-t-sm); color: var(--rod-2); padding-top: var(--esp-3); }
+@media (min-width: 51.3em) { .dd { display: none; } }
+@media (min-width: 60em) {
+  /* tela grande: as frases vão até o fim da linha */
+  html body .hero .wrap { display: block; }
+  .hero-txt, html body .hero h1, html body .hero p.lead { max-width: none; }
+  html body .hero h1 { font-size: var(--d-t-hero-linha); white-space: nowrap; }
+  .hud { margin: var(--esp-10) 0 0; }
+  .hud .hud-t { display: none; }
+  .hud dl { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0; }
+  .hud dl div { display: block; border-bottom: 0; border-left: var(--borda-fina) solid var(--hud-fio); padding: var(--esp-3) var(--esp-4); }
+  .hud dl div:first-child { border-left: 0; }
+  .difer h2, html body .faixa-cta p { max-width: none; }
+  html body .par > div { padding-right: var(--esp-3); } html body .par p.faz { padding-right: var(--esp-3); font-size: var(--d-t-md); } .par div p { font-size: var(--d-t-base); }
+  html body .hero p.lead { font-size: var(--d-t-lead-linha); }
+  html body .hero::before { background: linear-gradient(0deg, var(--veu-82) 0%, var(--veu-60) 48%, var(--veu-8) 82%); }
+  html body .difer h2 { max-width: none; }
+  html body .faixa-cta p { text-wrap: balance; }
+}
+.pares { margin-top: var(--esp-10); border-bottom: var(--borda) solid var(--cor-borda); }
+.par, .par-cab { display: grid; grid-template-columns: 1fr 1fr; }
+.par-cab span { font-weight: 600; color: var(--muted); padding: 0 0 var(--esp-2); }
+.par-cab span + span { padding-left: var(--esp-7); }
+.par { border-top: var(--borda) solid var(--cor-borda); }
+.par > div { padding: var(--esp-6) var(--esp-7) var(--esp-6) 0; }
+.par h3 { font-size: var(--d-t-2xl); margin-bottom: var(--esp-2); }
+.par p { color: var(--muted); }
+.par p.faz { color: var(--ink); font-size: var(--d-t-lg); font-weight: 500; line-height: 1.45; background: var(--surface); border-left: var(--borda-forte) solid var(--brinco); padding: var(--esp-6) var(--esp-7); }
+.frentes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--esp-7); margin-top: var(--esp-10); }
+.frentes img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.frentes h3 { font-size: var(--d-t-2xl); margin: var(--esp-4) 0 var(--esp-2); }
+.frentes p { color: var(--muted); }
+.difer { background: var(--brinco); color: var(--grafite); padding: var(--esp-20) 0; }
+.difer h2 { font-size: var(--d-t-cta); max-width: 12em; text-wrap: balance; }
+.difer dl { margin: var(--esp-10) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-8) var(--esp-12); }
+.difer dl > div { border-top: var(--borda-forte) solid var(--grafite); padding-top: var(--esp-4); }
+.difer dt { font-size: var(--d-t-sub); font-weight: 700; line-height: 1.2; }
+.difer dd { margin: var(--esp-2) 0 0; font-size: var(--d-t-lg); line-height: 1.5; }
+html body .faixa-cta { background: var(--grafite); color: var(--branco); border-bottom: var(--borda) solid var(--fio-escuro); }
+html body .faixa-cta .btn { background: var(--brinco); border-color: var(--brinco); color: var(--grafite); }
+html body .faixa-cta .btn.vazado { background: transparent; border-color: var(--branco); color: var(--branco); }
+@media (max-width: 60em) { .numeros.quatro ul { grid-template-columns: 1fr 1fr; } .numeros.quatro li:nth-child(3) { padding-left: 0; border-left: 0; } }
+@media (max-width: 45em) {
+  .numeros.quatro ul { grid-template-columns: 1fr; } .numeros.quatro li { grid-template-columns: 3.2rem 1fr; }
+  .par, .difer dl, .frentes { grid-template-columns: 1fr; } .par-cab { display: none; }
+  .par > div { padding-right: 0; padding-bottom: var(--esp-4); } .par p.faz { padding: var(--esp-4); margin-bottom: var(--esp-5); }
+}
 </style>
 </head>
 <body>
@@ -567,14 +624,15 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Manejo Sanitário, início"><img src="sistema/assets/escudo.svg" alt="" width="36" height="36"><span>Manejo Sanitário<small>Produção animal no IFRN Campus Apodi</small></span></a>
     <nav class="menu" aria-label="Seções da página">
-      <a class="so-largo" href="#campo">No campo</a>
-      <a class="so-largo" href="#rastro">Carência</a>
+      <a class="so-largo" href="#projeto">O projeto</a>
+      <a class="so-largo" href="#diferencial">Diferencial</a>
+      <a class="so-largo" href="#campo">O sistema</a>
       <div class="dd" id="dd">
-        <button type="button" class="dd-b" aria-expanded="false" aria-controls="dd-l">Para quem <span aria-hidden="true">▾</span></button>
+        <button type="button" class="dd-b" aria-expanded="false" aria-controls="dd-l">Conheça <span aria-hidden="true">▾</span></button>
         <div class="dd-l" id="dd-l">
-          <a href="#equipe">Equipe de campo</a>
-          <a href="#gestao">Coordenação do projeto</a>
-          <a href="#fazenda">Campus e comunidade</a>
+          <a href="#projeto">O projeto</a>
+          <a href="#diferencial">Diferencial</a>
+          <a href="#campo">O sistema</a>
         </div>
       </div>
       <a class="btn btn-m" href="https://manejo-sanitario.github.io/sistema/">Entrar no sistema</a>
@@ -589,42 +647,97 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
     </figure>
     <div class="wrap">
       <div class="hero-txt">
-        <p class="sobre">IFRN Campus Apodi</p>
-        <h1>Rebanho cuidado, registro em dia.</h1>
-        <p class="lead">Manejo sanitário integrado nos seis setores de produção animal do campus, e a certeza do que pode ir para o consumo.</p>
+        <p class="sobre">Projeto do IFRN Campus Apodi</p>
+        <h1>Prevenir custa menos que tratar.</h1>
+        <p class="lead">Cuidamos da saúde dos rebanhos da fazenda-escola, formamos estudantes e dividimos o que dá certo com quem cria animais na região.</p>
         <div class="acoes">
-          <a class="btn" href="sistema/simulacao.html">Experimentar sem cadastro</a>
-          <a class="btn vazado" href="#campo">Ver o que o sistema faz <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#projeto">Conhecer o projeto</a>
+          <a class="btn vazado" href="#campo">Ver o sistema</a>
         </div>
       </div>
-      <aside class="hud" aria-label="Exemplo de leitura de um setor, com dados fictícios">
-        <p class="hud-t"><span>Setor · Caprinocultura</span></p>
+      <aside class="hud" aria-label="O projeto em resumo">
+        <p class="hud-t"><span>O projeto em resumo</span></p>
         <dl>
-          <div><dt>Animais ativos</dt><dd>47</dd></div>
-          <div><dt>FAMACHA 1–2</dt><dd class="ok">89%</dd></div>
-          <div><dt>Em carência</dt><dd class="am">2 até 18/12</dd></div>
-          <div><dt>Calendário</dt><dd>em dia</dd></div>
+          <div><dt>Onde</dt><dd>Apodi/RN</dd></div>
+          <div><dt>Quando</dt><dd>nov/26 a set/27</dd></div>
+          <div><dt>Quem faz</dt><dd>Campus Apodi</dd></div>
+          <div><dt>Para quem</dt><dd class="am">Agricultura familiar</dd></div>
         </dl>
-        <div class="hud-barra" aria-hidden="true"><i></i></div>
-        <p class="hud-r">Dados de exemplo · demonstração</p>
       </aside>
     </div>
     <p class="hero-leg" aria-hidden="true"><span class="leg-cod">CAM-01 · 5°37′S 37°48′W · </span>Caprinocultura do campus</p>
   </section>
 
-  <section class="numeros" aria-label="O projeto em números">
+  <section class="numeros quatro" aria-label="O que o projeto vai entregar">
     <div class="wrap">
       <ul>
-        <li class="rev"><b data-conta="6">6</b><span>setores de produção animal: suínos, bovinos de leite, caprinos, ovinos, aves e abelhas</span></li>
-        <li class="rev" style="--atraso:.1s"><b data-conta="6">6</b><span>metas do plano calculadas pelos próprios registros</span></li>
-        <li class="rev" style="--atraso:.2s"><b data-conta="5">5</b><span>perfis de acesso, cada um vendo só o que precisa</span></li>
+        <li class="rev"><b data-conta="6">6</b><span>criações, cada uma com o seu protocolo sanitário</span></li>
+        <li class="rev"><b data-conta="2">2</b><span>estudos nos rebanhos: verminose e mastite</span></li>
+        <li class="rev"><b data-conta="20">20</b><span>práticas de campo com os estudantes</span></li>
+        <li class="rev"><b data-conta="4">4</b><span>dias de campo ou oficinas com agricultores</span></li>
+      </ul>
+      <p class="num-nota">Metas do plano de trabalho, até setembro de 2027.</p>
+    </div>
+  </section>
+
+  <section class="bloco" id="projeto">
+    <div class="wrap">
+      <p class="rotulo rev">Por que importa</p>
+      <h2 class="rev">O prejuízo começa antes de o animal parecer doente.</h2>
+      <p class="sub rev">Quatro problemas comuns nas criações, e o que o projeto faz com cada um.</p>
+      <div class="pares">
+        <div class="par-cab" aria-hidden="true"><span>O problema</span><span>O que o projeto faz</span></div>
+        <div class="par rev"><div><h3>O vermífugo deixa de funcionar</h3><p>Dado a todo o rebanho, sem exame, ele mata os vermes fracos e deixa os resistentes.</p></div><p class="faz">Avalia cabra por cabra, ovelha por ovelha, e testa se o remédio ainda funciona.</p></div>
+        <div class="par rev"><div><h3>A mastite não se vê</h3><p>Na forma subclínica, o leite parece normal e a vaca produz menos.</p></div><p class="faz">Faz o teste na hora da ordenha e acompanha cada fêmea.</p></div>
+        <div class="par rev"><div><h3>O remédio fica no alimento</h3><p>Leite, ovos e carne precisam de um prazo depois do tratamento.</p></div><p class="faz">Conta o prazo dia a dia. O que está em carência não vai para o consumo.</p></div>
+        <div class="par rev"><div><h3>A doença entra pela porteira</h3><p>Ela vem com mosca, carrapato, animal novo e calçado sujo.</p></div><p class="faz">Põe em cada setor um calendário sanitário, o controle de vetores e a desinfecção na entrada.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco fundo" id="frentes">
+    <div class="wrap">
+      <p class="rotulo rev">O que o projeto faz</p>
+      <h2 class="rev">Cuida, ensina e leva para fora do campus.</h2>
+      <div class="frentes">
+        <article class="rev"><img src="sistema/assets/divulgacao/foto-rebanho.webp" alt="Três cabras de pelagem marrom no capim alto" width="1120" height="747" loading="lazy"><h3>Nos rebanhos</h3><p>Protocolo, calendário e biosseguridade para suínos, bovinos de leite, caprinos, ovinos, aves e abelhas.</p></article>
+        <article class="rev"><img src="sistema/assets/divulgacao/foto-apiario.webp" alt="Equipe de macacão e véu no apiário do campus" width="1120" height="747" loading="lazy"><h3>Com os estudantes</h3><p>Do exame do animal ao registro: eles aprendem fazendo, com orientação técnica, e participam da pesquisa.</p></article>
+        <article class="rev"><img src="sistema/assets/divulgacao/foto-palma.webp" alt="Fileiras de palma forrageira, com um trator ao fundo" width="1120" height="747" loading="lazy"><h3>Com quem cria na região</h3><p>Dias de campo e oficinas entre março e agosto de 2027, com material em linguagem simples para levar.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="difer" id="diferencial">
+    <div class="wrap">
+      <h2 class="rev">O que este projeto tem de diferente</h2>
+      <dl>
+        <div class="rev"><dt>Seis criações, um trabalho só</dt><dd>Do porco à abelha, todas seguem o mesmo método, cada uma com o protocolo da sua espécie.</dd></div>
+        <div class="rev"><dt>Vermífugo só para quem precisa</dt><dd>O exame vem antes da dose. Usar menos ajuda o remédio a funcionar por mais tempo.</dd></div>
+        <div class="rev"><dt>A pesquisa nasce da rotina</dt><dd>O registro feito no curral é o mesmo que alimenta os estudos.</dd></div>
+        <div class="rev"><dt>Um sistema próprio</dt><dd>Cada vacina, exame e tratamento fica registrado, mesmo sem internet, e o prazo de carência é conferido.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="galeria" id="fotos" aria-labelledby="gal-t">
+    <div class="wrap">
+      <p class="rotulo rev">Fazenda-escola</p>
+      <h2 class="rev" id="gal-t">Onde o trabalho acontece.</h2>
+      <ul class="mosaico">
+      <li class="m-a"><figure><img src="sistema/assets/divulgacao/foto-cabra.webp" alt="Cabra de pelagem marrom caminhando no capim alto" width="1120" height="747" loading="lazy"><figcaption><b>Caprinocultura.</b> O rebanho no pasto irrigado.</figcaption><span class="m-cod" aria-hidden="true">CAP-01</span></figure></li>
+      <li class="m-b"><figure><img src="sistema/assets/divulgacao/foto-viveiro.webp" alt="Mudas em saquinhos nas bancadas do viveiro do campus" width="1120" height="747" loading="lazy"><figcaption><b>Viveiro.</b> Mudas produzidas e doadas.</figcaption><span class="m-cod" aria-hidden="true">VIV-02</span></figure></li>
+      <li class="m-c"><figure><img src="sistema/assets/divulgacao/foto-banana.webp" alt="Cacho de banana verde no pé" width="1120" height="747" loading="lazy"><figcaption><b>Bananal.</b> A produção da fazenda entra nos números do campus.</figcaption><span class="m-cod" aria-hidden="true">FRU-03</span></figure></li>
+      <li class="m-d"><figure><img src="sistema/assets/divulgacao/foto-cabras.webp" alt="Duas cabras pastando ao longe no capim verde, com a caatinga ao fundo" width="1120" height="747" loading="lazy"><figcaption><b>Pastejo.</b> Cada lote com o seu calendário sanitário.</figcaption><span class="m-cod" aria-hidden="true">CAP-04</span></figure></li>
+      <li class="m-e"><figure><img src="sistema/assets/divulgacao/foto-coco.webp" alt="Cocos verdes no coqueiro, vistos de baixo" width="1120" height="747" loading="lazy"><figcaption><b>Coqueiral.</b> Fruta colhida e registrada no sistema.</figcaption><span class="m-cod" aria-hidden="true">FRU-05</span></figure></li>
+      <li class="m-f"><figure><img src="sistema/assets/divulgacao/foto-palmaperto.webp" alt="Raquete de palma forrageira de perto, com o campo desfocado atrás" width="1120" height="747" loading="lazy"><figcaption><b>Do campo ao cocho.</b> A palma que vira silagem e ração.</figcaption><span class="m-cod" aria-hidden="true">FOR-06</span></figure></li>
+      <li class="m-g"><figure><img src="sistema/assets/divulgacao/foto-irrigacao.webp" alt="Aspersor de irrigação no pasto verde" width="1120" height="747" loading="lazy"><figcaption><b>Irrigação.</b> O pasto verde também no semiárido.</figcaption><span class="m-cod" aria-hidden="true">IRR-07</span></figure></li>
       </ul>
     </div>
   </section>
 
   <section class="bloco" id="campo">
     <div class="wrap">
-      <p class="rotulo rev">No dia a dia</p>
+      <p class="rotulo rev">O sistema do projeto</p>
       <h2 class="rev">Feito para o curral, o aprisco e a granja.</h2>
       <p class="sub rev">Funciona sob o sol, sem internet e com poucos toques.</p>
       <div class="grade">
@@ -635,22 +748,6 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
         <article class="cartao rev" style="--atraso:.06s"><h3>Ficha para levar no papel</h3><p>Imprima em branco, preencha no setor e lance depois.</p></article>
         <article class="cartao rev" style="--atraso:.12s"><h3>Avisos no celular</h3><p>O calendário do dia seguinte, os atrasos e o produto perto de vencer.</p></article>
       </div>
-    </div>
-  </section>
-
-  <section class="galeria" id="fotos" aria-labelledby="gal-t">
-    <div class="wrap">
-      <p class="rotulo rev">Fazenda-escola</p>
-      <h2 class="rev" id="gal-t">Onde o trabalho acontece.</h2>
-      <ul class="mosaico">
-      <li class="m-a"><figure><img src="sistema/assets/divulgacao/foto-cabra.webp" alt="Cabra de pelagem marrom caminhando no capim alto" width="1120" height="747" loading="lazy"><figcaption><b>Caprinocultura.</b> O rebanho no pasto irrigado.</figcaption><span class="m-cod" aria-hidden="true">CAP-01</span></figure></li>
-      <li class="m-b"><figure><img src="sistema/assets/divulgacao/foto-palma.webp" alt="Fileiras de palma forrageira na terra, com um trator ao fundo" width="1120" height="747" loading="lazy"><figcaption><b>Palma forrageira.</b> Comida do rebanho na seca.</figcaption><span class="m-cod" aria-hidden="true">FOR-02</span></figure></li>
-      <li class="m-c"><figure><img src="sistema/assets/divulgacao/foto-banana.webp" alt="Cacho de banana verde no pé" width="1120" height="747" loading="lazy"><figcaption><b>Bananal.</b> A produção da fazenda entra nos números do campus.</figcaption><span class="m-cod" aria-hidden="true">FRU-03</span></figure></li>
-      <li class="m-d"><figure><img src="sistema/assets/divulgacao/foto-cabras.webp" alt="Duas cabras pastando ao longe no capim verde, com a caatinga ao fundo" width="1120" height="747" loading="lazy"><figcaption><b>Pastejo.</b> Cada lote com o seu calendário sanitário.</figcaption><span class="m-cod" aria-hidden="true">CAP-04</span></figure></li>
-      <li class="m-e"><figure><img src="sistema/assets/divulgacao/foto-coco.webp" alt="Cocos verdes no coqueiro, vistos de baixo" width="1120" height="747" loading="lazy"><figcaption><b>Coqueiral.</b> Fruta colhida e registrada no sistema.</figcaption><span class="m-cod" aria-hidden="true">FRU-05</span></figure></li>
-      <li class="m-f"><figure><img src="sistema/assets/divulgacao/foto-palmaperto.webp" alt="Raquete de palma forrageira de perto, com o campo desfocado atrás" width="1120" height="747" loading="lazy"><figcaption><b>Do campo ao cocho.</b> A palma que vira silagem e ração.</figcaption><span class="m-cod" aria-hidden="true">FOR-06</span></figure></li>
-      <li class="m-g"><figure><img src="sistema/assets/divulgacao/foto-irrigacao.webp" alt="Aspersor de irrigação no pasto verde" width="1120" height="747" loading="lazy"><figcaption><b>Irrigação.</b> O pasto verde também no semiárido.</figcaption><span class="m-cod" aria-hidden="true">IRR-07</span></figure></li>
-      </ul>
     </div>
   </section>
 
@@ -674,53 +771,28 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
     </div>
   </section>
 
-  <section class="bloco" id="equipe">
+  <section class="bloco" id="quem">
     <div class="wrap">
-      <p class="rotulo rev">Equipe de campo</p>
-      <h2 class="rev">Registrar rápido, sem refazer.</h2>
+      <p class="rotulo rev">Para quem é o sistema</p>
+      <h2 class="rev">Cada um vê o que precisa.</h2>
       <div class="grade">
-        <article class="cartao rev"><h3>FAMACHA, OPG e CMT</h3><p>A avaliação do rebanho numa tela só, continuando de onde parou.</p></article>
-        <article class="cartao rev" style="--atraso:.06s"><h3>Calendário sanitário</h3><p>Vacinas e vermifugações programadas por setor, em lista ou no mês.</p></article>
-        <article class="cartao rev" style="--atraso:.12s"><h3>Estoque com validade</h3><p>Cada aplicação baixa do estoque, e produto vencido não é aceito.</p></article>
-        <article class="cartao rev" style="--atraso:.18s"><h3>Foto e local do registro</h3><p>A foto tirada no setor e o ponto no mapa ficam presos ao registro.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloco fundo" id="gestao">
-    <div class="wrap">
-      <p class="rotulo rev">Coordenação do projeto</p>
-      <h2 class="rev">Metas, recursos e prestação de contas num lugar só.</h2>
-      <div class="grade">
-        <article class="cartao rev"><h3>Indicadores em tempo real</h3><p>As metas calculadas pelos registros, com o que pede atenção e a projeção no ritmo atual.</p></article>
-        <article class="cartao rev" style="--atraso:.06s"><h3>Financeiro</h3><p>Importa a planilha de execução e mostra o que muda antes de gravar.</p></article>
-        <article class="cartao rev" style="--atraso:.12s"><h3>Relatório pronto</h3><p>Texto e quadros em Word ou PDF, e o pacote de dados para a pesquisa.</p></article>
-        <article class="cartao rev" style="--atraso:.18s"><h3>Equipe e bolsas</h3><p>Cadastro pelo link, habilitação e o relatório mensal de cada bolsista com o aval da coordenação.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloco" id="fazenda">
-    <div class="wrap">
-      <p class="rotulo rev">Campus e comunidade</p>
-      <h2 class="rev">A fazenda-escola em números, sem expor ninguém.</h2>
-      <div class="grade">
-        <article class="cartao rev"><h3>Produção e viveiro</h3><p>Leite, ovos, carne, colheita e mudas doadas, com o mapa dos municípios que receberam.</p></article>
-        <article class="cartao rev" style="--atraso:.06s"><h3>Proteção de dados (LGPD)</h3><p>Para fora do projeto saem só totais, nunca o dado de uma pessoa.</p></article>
-        <article class="cartao rev" style="--atraso:.12s"><h3>Cada perfil vê o que precisa</h3><p>Coordenação, equipe de campo e responsável técnica, consulta e gestão do campus, cada um com o seu painel.</p></article>
-        <article class="cartao rev" style="--atraso:.18s"><h3>Gestão do campus</h3><p>Plano de ação, conquistas e relatório da gestão, somando o manejo e a produção.</p></article>
+        <article class="cartao rev"><h3>Equipe de campo</h3><p>FAMACHA, OPG, CMT, calendário e estoque com validade, com a foto e o local do registro.</p></article>
+        <article class="cartao rev"><h3>Coordenação</h3><p>Metas calculadas pelos registros, financeiro, bolsas e relatório pronto em Word ou PDF.</p></article>
+        <article class="cartao rev"><h3>Campus e comunidade</h3><p>Produção, viveiro e mudas doadas. Para fora saem só totais, nunca o dado de uma pessoa.</p></article>
       </div>
     </div>
   </section>
 
   <section class="faixa-cta" id="entrar">
     <div class="wrap">
-      <h2 class="rev">Do setor ao relatório, em qualquer tela.</h2>
+      <h2 class="rev">Venha ver de perto.</h2>
       <div class="acoes rev">
         <a class="btn" href="https://manejo-sanitario.github.io/sistema/">Acessar o sistema</a>
         <a class="btn vazado" href="sistema/simulacao.html">Experimentar sem cadastro</a>
       </div>
-      <p class="rev">A demonstração mostra o sistema inteiro com dados fictícios. Para ter acesso, fale com a coordenação do projeto.</p>
+      <p class="rev">Cria animais, estuda no campus ou representa uma associação? Fale com a coordenação do projeto.</p>
+      <p class="contato rev"><a href="mailto:diguae.ap@ifrn.edu.br">diguae.ap@ifrn.edu.br</a></p>
+      <p class="rev cta-nota">A demonstração do sistema usa dados fictícios.</p>
     </div>
   </section>
 </main>
@@ -731,10 +803,10 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
       <div class="f-marca"><img src="sistema/assets/escudo.svg" alt="" width="39" height="44"><div><b>Manejo Sanitário</b>Produção animal no IFRN Campus Apodi</div></div>
       <nav class="f-cols" aria-label="Atalhos">
         <div><p class="f-tit" id="f-t1">Acesso</p><ul class="f-links" aria-labelledby="f-t1"><li><a href="https://manejo-sanitario.github.io/sistema/">Entrar no sistema</a></li><li><a href="sistema/simulacao.html">Experimentar sem cadastro</a></li></ul></div>
-        <div><p class="f-tit" id="f-t2">Nesta página</p><ul class="f-links" aria-labelledby="f-t2"><li><a href="#campo">O que o sistema faz</a></li><li><a href="#inicio">Voltar ao início</a></li></ul></div>
+        <div><p class="f-tit" id="f-t2">Nesta página</p><ul class="f-links" aria-labelledby="f-t2"><li><a href="#projeto">O projeto</a></li><li><a href="#campo">O sistema</a></li><li><a href="#inicio">Voltar ao início</a></li></ul></div>
       </nav>
     </div>
-    <div class="fd"><span>IFRN Campus Apodi · DIGUAE · FUNCERN</span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span></div>
+    <div class="fd"><span>IFRN Campus Apodi · DIGUAE · FUNCERN · <a href="mailto:diguae.ap@ifrn.edu.br">diguae.ap@ifrn.edu.br</a></span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span></div>
   </div>
 </footer>
 
